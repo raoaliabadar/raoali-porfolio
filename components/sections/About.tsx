@@ -17,7 +17,7 @@ const record = [
 ].filter((r) => r.v);
 
 /**
- * [02] About. The portrait resolves from pixels as it scrolls into view (messy data → clean
+ * [02] About. The portrait resolves from pixels once it enters view (messy data → clean
  * picture); the intro fills with ink word by word; the facts sit in a ledger-style record.
  * A mono "currently" marquee runs along the bottom rule.
  */
@@ -47,24 +47,17 @@ export function About() {
     const p = { cell: 56 };
     pix.draw(p.cell);
     const ctx = gsap.context(() => {
+      // Plays once on entry (not scrubbed), so the face is sharp while the photo is on screen.
       gsap.to(p, {
         cell: 1,
+        duration: 1.1,
         ease: "power2.in",
         onUpdate: () => pix.draw(p.cell),
-        scrollTrigger: {
-          trigger: f,
-          start: "top 85%",
-          end: "center 45%",
-          scrub: true,
-          onLeave: () => {
-            gsap.set(img.current, { autoAlpha: 1 });
-            gsap.set(c, { autoAlpha: 0 });
-          },
-          onEnterBack: () => {
-            gsap.set(img.current, { autoAlpha: 0 });
-            gsap.set(c, { autoAlpha: 1 });
-          },
+        onComplete: () => {
+          gsap.set(img.current, { autoAlpha: 1 });
+          gsap.set(c, { autoAlpha: 0 });
         },
+        scrollTrigger: { trigger: f, start: "top 80%", once: true },
       });
       // Record rows: a rule draws, then the row's text slides out from under it.
       gsap.from(rows.current!.querySelectorAll("[data-row]"), {
