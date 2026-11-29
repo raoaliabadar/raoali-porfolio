@@ -35,7 +35,7 @@ export const identity = {
   availability: "Open to full-time, part-time & remote roles",
   url: "https://raoali-porfolio.vercel.app",
   resumeUrl: "", // TODO: Ali to provide (e.g. "/resume.pdf"). Empty = no resume button.
-  portrait: { src: "/portrait.jpg", alt: "Portrait of Rao Ali Badar" },
+  portrait: { src: "/portrait-studio.jpg", alt: "Portrait of Rao Ali Badar" },
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/rao-ali-badar-051594355/" },
     { label: "Instagram", href: "https://www.instagram.com/raoali.31/" },
