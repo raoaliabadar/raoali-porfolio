@@ -4,14 +4,14 @@ import "lenis/dist/lenis.css";
 import { useEffect } from "react";
 
 /**
- * Lenis smooth scrolling, synced with GSAP ScrollTrigger. Disabled for reduced motion.
+ * Lenis smooth scrolling, synced with GSAP ScrollTrigger. Runs on every device, phones included
+ * (syncTouch smooths finger scrolling too), and also when the OS asks for reduced motion:
+ * the owner checks the site on a phone with animations turned off and wants it smooth there.
  * Lenis + GSAP are loaded lazily once the browser is idle, so they never compete
  * with the first paint / hydration.
  */
 export function SmoothScroll() {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
     let cancelled = false;
     let cleanup = () => {};
 
@@ -25,7 +25,15 @@ export function SmoothScroll() {
       gsap.registerPlugin(ScrollTrigger);
 
       // anchors: smooth-scroll in-page links (sections already set scroll-margin-top)
-      const lenis = new Lenis({ anchors: true, autoRaf: false });
+      const lenis = new Lenis({
+        anchors: true,
+        autoRaf: false,
+        lerp: 0.12,
+        syncTouch: true, // smooth finger scrolling on phones/tablets as well
+        syncTouchLerp: 0.09,
+        touchInertiaExponent: 1.6,
+        respectReducedMotion: false, // Lenis would otherwise turn itself off under reduced motion
+      });
       lenis.on("scroll", ScrollTrigger.update);
       const tick = (time: number) => lenis.raf(time * 1000);
       gsap.ticker.add(tick);

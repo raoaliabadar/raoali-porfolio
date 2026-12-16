@@ -13,7 +13,7 @@ export function scrollToSection(id: string): boolean {
   if (!el) return false;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const margin = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-  if (window.__lenis && !reduce) {
+  if (window.__lenis) {
     window.__lenis.scrollTo(el, { offset: -margin, duration: 1.4 });
   } else {
     el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
