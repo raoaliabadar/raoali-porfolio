@@ -621,39 +621,3 @@ export const contact = {
     error: "Please add your name, a valid email and a short message.",
   },
 } as const;
-
-/* ------------------------------------------------------------------ */
-/* THE DOT REEL (branch-2 home page): scene copy                       */
-/* ------------------------------------------------------------------ */
-/**
- * Every count below is derived from the lists above, so it can never drift from the real data.
- * Card figures in the reconciliation scene are labelled "Sample data" on the page.
- */
-export const reel = {
-  count: { value: tools.items.length, label: "tools I work with" },
-  hello: "Hi",
-  intro: ["Hi, I'm", identity.name],
-  craft: ["I balance", "the books"],
-  project1: { ...projects[0], letter: "C" },
-  project2: { ...projects[1], letter: "B" },
-  reconcile: {
-    lines: ["I reconcile", "accounts"],
-    card: {
-      title: "Bank reconciliation",
-      tag: "Sample data",
-      bank: "Bank statement",
-      ledger: "General ledger",
-      slider: "Lines matched",
-      total: 8,
-      difference: "Difference",
-      startDifference: 12500,
-      progress: "Reconciliation progress",
-      button: "Reconcile",
-      done: "Reconciled",
-    },
-  },
-  skills: { value: career.skills.length, label: "skills" },
-  motion: { lines: ["I make", "numbers move"], words: ["Close", "Bill", "Audit", "Send"] },
-  grid: { value: projects.length, label: "projects" },
-  cta: ["Let's balance your", "books"],
-} as const;
